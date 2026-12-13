@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   apply,
   emergencyDisable,
@@ -295,6 +295,11 @@ async function appliedContext(options?: {
 
 describe('AI publication registered handlers', () => {
   const previousMaster = process.env.AI_PUBLICATION_ENABLED;
+
+  beforeEach(() => {
+    const validAuditTime = AI_PUBLICATION_AUDIT_ARTIFACT.auditCompletedAt + 86_400_000;
+    vi.spyOn(Date, 'now').mockReturnValue(validAuditTime);
+  });
 
   afterEach(() => {
     vi.restoreAllMocks();
